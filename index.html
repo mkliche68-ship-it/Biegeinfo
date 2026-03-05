@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>JIM BIEGESERVICE - Full-Data Master-Handbuch</title>
+    <style>
+        :root {
+            --primary: #003366; --accent: #d9534f; --bg: #f4f7f9;
+            --card-bg: #ffffff; --border: #d1d8e0; --success: #28a745; --warning: #ffa000;
+            --text-dark: #333;
+        }
+        body { font-family: 'Segoe UI', Roboto, sans-serif; background: var(--bg); margin: 0; padding: 20px; color: var(--text-dark); }
+        .wrapper { max-width: 1750px; margin: 0 auto; display: grid; grid-template-columns: 1fr 450px; gap: 25px; }
+        
+        header { grid-column: 1 / span 2; background: var(--primary); color: white; padding: 20px 30px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        header h1 { margin: 0; font-size: 26px; letter-spacing: 1px; }
+
+        .section { background: var(--card-bg); border-radius: 10px; padding: 20px; border: 1px solid var(--border); margin-bottom: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        h2 { color: var(--primary); margin: 0 0 15px 0; border-bottom: 3px solid #eee; padding-bottom: 12px; font-size: 1.3em; text-transform: uppercase; }
+
+        /* --- STABILE TABELLEN-LOGIK --- */
+        .stable-table { 
+            width: 100% !important; border-collapse: collapse !important; table-layout: fixed !important; 
+            margin-bottom: 15px !important; background-color: white !important;
+        }
+        .stable-table th, .stable-table td { padding: 8px 4px !important; text-align: center !important; border: 1px solid var(--border) !important; font-size: 0.78rem !important; }
+        .stable-table thead th { background-color: var(--primary) !important; color: white !important; }
+        .sub-header { background-color: #34495e !important; color: white !important; font-size: 0.72rem !important; }
+
+        /* --- UNIFORMES INFO-LAYOUT (BILD HÖHE = TEXT HÖHE) --- */
+        .info-container { display: flex; gap: 25px; align-items: stretch; margin-top: 10px; margin-bottom: 10px; }
+        
+        /* Bild-Bereich: Immer gleiche Breite und flexible Grid-Füllung */
+        .info-media { flex: 1.2; display: grid; gap: 10px; }
+        .info-media img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; border: 1px solid #ddd; background: white; padding: 5px; }
+        
+        /* Text-Bereich: Immer gleiche Breite wie Bild-Bereich */
+        .info-text-box { flex: 1; border: 1px solid var(--border); border-radius: 8px; padding: 20px; background: #fff; border-left: 6px solid var(--primary); display: flex; flex-direction: column; justify-content: center; }
+        .highlight-box { background: #fff5f5; border-left-color: var(--accent); }
+        
+        .info-title { font-weight: bold; color: var(--primary); text-transform: uppercase; margin-bottom: 10px; display: block; font-size: 1.1em; }
+        .info-desc { font-size: 0.92rem; line-height: 1.6; color: #444; margin: 0; }
+
+        /* RECHNER & MASCHINEN */
+        .machine-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .machine-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+        .machine-card img { width: 100%; height: 90px; object-fit: contain; }
+        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .input-group { display: flex; flex-direction: column; }
+        label { font-size: 0.8em; font-weight: bold; margin-bottom: 5px; color: var(--primary); }
+        select, input { padding: 8px; border: 1px solid var(--border); border-radius: 6px; }
+        .result-panel { background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #dee2e6; margin-top: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .hole-calc-box { background: #e8f5e9; border: 2px solid var(--success); padding: 15px; border-radius: 8px; margin-top: 15px; }
+        .b-dimension { background: #fffde7; border: 1px solid #fbc02d; padding: 10px; border-radius: 6px; font-weight: bold; text-align: center; }
+        .highlight { color: var(--accent); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <header><h1>JIM BIEGESERVICE: FULL-DATA MASTER</h1><div>SYSTEM 2026 | UNIFORM DESIGN V2</div></header>
+
+    <main>
+        <div class="section">
+            <h2>Maschinenpark</h2>
+            <div class="machine-row">
+                <div class="machine-card"><img src="Ablage/PPEB170tonnen.jpg"><span>PPEB 170t</span></div>
+                <div class="machine-card"><img src="Ablage/PPEB Kantbank 220tonnen.jpg"><span>PPEB 220t</span></div>
+                <div class="machine-card"><img src="Ablage/DynaPress.jpg"><span>Dyna-Press</span></div>
+                <div class="machine-card"><img src="Ablage/Phoenix.jpg"><span>Phoenix Laser</span></div>
+                <div class="machine-card"><img src="Ablage/Puma Faserlaser.jpg"><span>Puma Laser</span></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>01 Rechner & A-Maß-Prüfung</h2>
+            <div class="calc-grid">
+                <div class="input-group"><label>Material</label><select id="material" onchange="runCalc()"><option value="420">Stahl S235</option><option value="700">Inox 1.4301</option><option value="250">Alu AlMg3</option></select></div>
+                <div class="input-group"><label>Stärke s (mm)</label><input type="number" id="thickness" value="3.0" step="0.1" oninput="runCalc()"></div>
+                <div class="input-group"><label>Länge L (mm)</label><input type="number" id="length" value="1000" oninput="runCalc()"></div>
+                <div class="input-group"><label>Matrize V</label><select id="dieV" onchange="runCalc()"><option value="8">V8</option><option value="12">V12</option><option value="16">V16</option><option value="24" selected>V24</option><option value="30">V30</option><option value="40">V40</option><option value="60">V60</option><option value="80">V80</option></select></div>
+            </div>
+            <div id="resultArea" class="result-panel"></div>
+            <div class="hole-calc-box">
+                <div><strong>A-Maß Prüfung:</strong> Geplant: <input type="number" id="plannedA" value="15.0" style="width: 60px;" oninput="runCalc()"> -> Erforderlich: <span id="minADisplay" class="highlight">-</span></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>02 Toleranzen ISO 2768-1 (m)</h2>
+            <div class="table-responsive">
+                <table class="stable-table">
+                    <thead>
+                        <tr class="sub-header"><th colspan="10">Längenmaße (Klasse m)</th></tr>
+                        <tr><th>Nennmaß</th><th>0.5-3</th><th>>3-6</th><th>>6-30</th><th>>30-120</th><th>>120-400</th><th>>400-1k</th><th>>1k-2k</th><th>>2k-4k</th><th>>4k-8k</th></tr>
+                    </thead>
+                    <tbody><tr><th>m (± mm)</th><td>0,1</td><td>0,1</td><td>0,2</td><td>0,3</td><td>0,5</td><td>0,8</td><td>1,2</td><td>2,0</td><td>3,0</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>03 Kantfehler: Biegeschenkel zu kurz</h2>
+            <div class="info-container" style="min-height: 180px;">
+                <div class="info-media" style="grid-template-columns: 1fr 1fr;"><img src="Ablage/Schenkel1l.gif"><img src="Ablage/Schnekle2.png"></div>
+                <div class="info-text-box highlight-box">
+                    <span class="info-title" style="color:var(--accent);">⚠️ Mindestschenkellänge</span>
+                    <p class="info-desc">Um die Produzierbarkeit zu gewährleisten, müssen werkzeugbedingte Mindestmaße beachtet werden. Ist der Schenkel zu kurz für das Unterwerkzeug, rutscht das Material ab. <br><br> <strong>Referenz:</strong> Nutze das Maß <span class="highlight">B + s</span> aus dem Rechner.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>04 Entlastungsschnitte & Bohrungsschutz</h2>
+            <div class="info-container" style="min-height: 180px;">
+                <div class="info-media" style="grid-template-columns: 1fr;"><img src="Ablage/Entlastung1.jpg" style="max-height: 180px; object-fit: contain;"></div>
+                <div class="info-text-box">
+                    <span class="info-title">Prävention von Bohrungsverzug</span>
+                    <p class="info-desc">Liegen Bohrungen im Einzugsbereich der Matrize, verhindern Schlitze deren Verformung. <br> <b>Wichtig:</b> Genug Material in der Biegezone belassen und eckige Ausschnitte immer verrunden.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>05 Kantfehler: Instabile Auflage (Spitz zulaufend)</h2>
+            <div class="info-container" style="min-height: 220px;">
+                <div class="info-media" style="grid-template-columns: 1fr 1fr;"><img src="Ablage/spitzzulauf.jpg"><img src="Ablage/spitzer Winkel.JPG"></div>
+                <div class="info-text-box highlight-box">
+                    <span class="info-title" style="color:var(--accent);">⚠️ Unvollständige Umbiegung</span>
+                    <p class="info-desc">Spitzen verlieren die Auflagefläche in der Matrize. <b>Lösung:</b> Geometrie verbreitern, Bereich freischneiden oder Biegung im kritischen Teil entfernen.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>06 Kollisionsprüfung: Werkstück- & Werkzeughöhe</h2>
+            <div class="info-container" style="min-height: 220px;">
+                <div class="info-media" style="grid-template-columns: 1fr 1fr 1fr;"><img src="Ablage/Hohewerkzeug2.bmp"><img src="Ablage/werkzeugho.png.webp"><img src="Ablage/Hohewerkzeug.bmp"></div>
+                <div class="info-text-box highlight-box">
+                    <span class="info-title" style="color:var(--accent);">⚠️ Schenkelhöhen-Limit</span>
+                    <p class="info-desc">Hohe Schenkel können mit dem Pressbalken kollidieren. Bei Standardwerkzeugen (130mm) liegt das Limit bei ca. <b>90mm</b>. Für höhere Profile setzen wir <b>Werkzeug-Adapter</b> ein.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <aside>
+        <div class="section"><h2>LVD Matrix</h2><img src="Ablage/Werkzeugparameter.jpg" style="width:100%;"></div>
+        <div class="section">
+            <h2>JIM Stempel</h2>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;"><img src="Ablage/R-Stempel.jpg" width="70"><b>R (800kN)</b></div>
+            <div style="display:flex; align-items:center; gap:10px;"><img src="Ablage/D-Stempel.jpg" width="70"><b>D (400kN)</b></div>
+        </div>
+        <div class="section"><h2>A-Maß Skizze</h2><img src="Ablage/abstandloch.bmp" style="width:100%;"></div>
+    </aside>
+</div>
+
+<script>
+    const dieData = { 8: { b: 5.2 }, 12: { b: 7.8 }, 16: { b: 10.4 }, 24: { b: 15.6 }, 30: { b: 20.0 }, 40: { b: 26.0 }, 60: { b: 39.0 }, 80: { b: 52.0 } };
+    const holeDistances = [{s: 0.5, a: 3.0}, {s: 1.0, a: 5.0}, {s: 2.0, a: 8.0}, {s: 3.0, a: 11.0}, {s: 5.0, a: 20.0}, {s: 10.0, a: 60.0}];
+    function runCalc() {
+        const Rm = parseFloat(document.getElementById('material').value);
+        const s = parseFloat(document.getElementById('thickness').value);
+        const L = parseFloat(document.getElementById('length').value);
+        const V = parseInt(document.getElementById('dieV').value);
+        const plannedA = parseFloat(document.getElementById('plannedA').value);
+        const forceKnm = Math.round((1.42 * Rm * (s * s)) / V);
+        const tons = ((forceKnm * (L / 1000)) / 10).toFixed(1);
+        const minA = holeDistances.find(h => h.s >= s)?.a || (V/2 + s);
+        document.getElementById('resultArea').innerHTML = `<div class="res-col"><b>Kraft:</b> ${forceKnm} kN/m (${tons} t)</div><div class="res-col"><div class="b-dimension">B + s = ${(dieData[V].b + s).toFixed(1)} mm</div></div>`;
+        document.getElementById('minADisplay').innerText = minA + " mm";
+        document.getElementById('holeWarning').style.display = plannedA < minA ? 'block' : 'none';
+    }
+    window.onload = runCalc;
+</script>
+</body>
+</html>
